@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="ProductMapper">
+
+    <!-- 结果映射定义 -->
+    <resultMap id="baseResultMap" type="">
+        <id column="数据库列名" property="" />
+        <result column="数据库列名" property="" />
+        <!-- 更多的结果映射 -->
+    </resultMap>
+
+
+    <select id="searchProducts" resultType="com.group16.model.Product">
+    SELECT * FROM product
+    <where>
+        <if test="name != null">
+            AND name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <if test="minQuantity != null">
+            AND quantity >= #{minQuantity}
+        </if>
+    </where>
+</select>
